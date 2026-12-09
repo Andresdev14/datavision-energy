@@ -11,8 +11,9 @@ from sqlalchemy.orm import Session
 
 from app.config import BASE_DIR, settings
 from app.database import SessionLocal, get_db, init_db
-from app.routes import auth_routes
+from app.routes import auth_routes, dataset_routes, processing_routes
 from app.services.auth_service import AuthService
+from app.utils.sample_dataset import ensure_sample_energy_csv
 
 
 def _ensure_data_directories() -> None:
@@ -22,8 +23,9 @@ def _ensure_data_directories() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Inicializa directorios de datos, esquema relacional y usuario demo en desarrollo."""
+    """Inicializa directorios, dataset de muestra, esquema relacional y usuario demo."""
     _ensure_data_directories()
+    ensure_sample_energy_csv(BASE_DIR / "data" / "samples")
     init_db()
 
     if settings.seed_demo_user:
@@ -38,7 +40,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.1.0",
+    version="0.2.0",
     description="API RESTful inteligente para análisis, limpieza, predicción e interpretación de consumo energético.",
     lifespan=lifespan,
 )
@@ -59,7 +61,7 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
-        "stage": "D1",
+        "stage": "D2",
         "database": "connected",
     }
 
@@ -68,4 +70,14 @@ app.include_router(
     auth_routes.router,
     prefix=f"{settings.api_v1_prefix}/auth",
     tags=["Authentication"],
+)
+app.include_router(
+    dataset_routes.router,
+    prefix=f"{settings.api_v1_prefix}/datasets",
+    tags=["Datasets & Ingestion"],
+)
+app.include_router(
+    processing_routes.router,
+    prefix=f"{settings.api_v1_prefix}/processing",
+    tags=["Data Processing & Cleaning"],
 )

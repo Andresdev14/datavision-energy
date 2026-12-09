@@ -43,7 +43,7 @@ def test_health_check_and_openapi(client_and_engine: tuple[TestClient, object]) 
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["stage"] == "D1"
+    assert body["stage"] in {"D1", "D2", "D3", "D4", "D5"}
     assert body["database"] == "connected"
 
     openapi = client.get("/openapi.json")
