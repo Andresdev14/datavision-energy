@@ -1,0 +1,168 @@
+<mxfile host="app.diagrams.net" modified="2026-11-19T00:46:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="datavision-architecture" name="Diagrama de Arquitectura — DataVision Energy">
+    <mxGraphModel dx="1680" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="arch_title" value="&lt;b style=&quot;font-size:18px&quot;&gt;DATAVISION ENERGY — DIAGRAMA DE ARQUITECTURA Y COMUNICACIÓN DEL SISTEMA&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1&quot;&gt;Flujo integral de extremo a extremo: Frontend (React + TS) → Backend (Python + FastAPI) → Análisis de Datos (Pandas/NumPy/Scikit-learn) → PostgreSQL &amp; APIs de IA&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#10B981;strokeWidth=2;fontColor=#F8FAFC;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1560" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- User Node -->
+        <mxCell id="user_actor" value="&lt;b style=&quot;font-size:13px&quot;&gt;Usuario Final — Analista / Gestor Energético&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#E2E8F0&quot;&gt;Navegador Web (Desktop / Tablet) · Carga CSV/Excel, explora gráficas, pregunta a la IA y exporta reportes&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#06B6D4;strokeWidth=2;fontColor=#F8FAFC;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="470" y="108" width="700" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LAYER 1: FRONTEND ==================== -->
+        <mxCell id="layer1_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="196" width="1560" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="layer1_lbl" value="&lt;b style=&quot;font-size:13px&quot;&gt;1. FRONTEND&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;React + TypeScript&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#BFDBFE&quot;&gt;Cloudflare Pages&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#1E3A8A;fontColor=#FFFFFF;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="212" width="190" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_b1" value="&lt;b&gt;Interfaz UX/UI (7 Pantallas)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Login, Dashboard, Importación, Procesamiento, Análisis, Módulo IA e Informes.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="266" y="216" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_b2" value="&lt;b&gt;Formularios y Filtros&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Drag &amp;amp; Drop CSV/Excel, conectores API, controles de limpieza, filtros por fecha, sede y tarifa.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="596" y="216" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_b3" value="&lt;b&gt;Tablas y Gráficas Interactivas&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Plotly.js / Chart.js: curva real vs. pronóstico ML, barras por circuito, mapa de calor 24x7 y alertas.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="926" y="216" width="320" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_b4" value="&lt;b&gt;Services &amp;amp; Hooks (Cliente API)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Axios + Interceptores JWT, tipado estricto TypeScript y gestión de estado de análisis.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E3A8A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="216" width="314" height="124" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LAYER 2: BACKEND ==================== -->
+        <mxCell id="layer2_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="424" width="1560" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="layer2_lbl" value="&lt;b style=&quot;font-size:13px&quot;&gt;2. BACKEND&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;Python + FastAPI&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#A7F3D0&quot;&gt;AWS ECS / EC2&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#065F46;fontColor=#FFFFFF;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="440" width="190" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_b1" value="&lt;b&gt;Routes (API RESTful)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;/api/v1/auth · /datasets · /processing · /analytics · /ai · /reports (OpenAPI / Swagger).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="266" y="444" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_b2" value="&lt;b&gt;Seguridad y Schemas Pydantic&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Autenticación JWT, hashing bcrypt, control CORS y validación estricta de contratos JSON.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="596" y="444" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_b3" value="&lt;b&gt;Services (Orquestación)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Coordina ingesta CSV/Excel, enriquecimiento climático, motor analítico ML y prompts hacia IA.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="926" y="444" width="320" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_b4" value="&lt;b&gt;ORM y Generador de Informes&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Modelos SQLAlchemy (PostgreSQL) y exportación de reportes en PDF, Excel/CSV y JSON.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="444" width="314" height="124" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LAYER 3: DATA SCIENCE & ML ==================== -->
+        <mxCell id="layer3_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="652" width="1560" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="layer3_lbl" value="&lt;b style=&quot;font-size:13px&quot;&gt;3. ANÁLISIS DE DATOS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;Pandas + NumPy&lt;br&gt;+ Scikit-learn&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=#B45309;fontColor=#FFFFFF;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="668" width="190" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_b1" value="&lt;b&gt;Limpieza y Perfilado (Pandas)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Detección e imputación de valores faltantes, deduplicación, estandarización de timestamps y tipos.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FBBF24;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="266" y="672" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_b2" value="&lt;b&gt;Estadística e Indicadores (NumPy)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Cálculo de kWh totales, demanda pico kW, costos tarifarios, correlaciones clima-consumo y matriz 24x7.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FBBF24;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="596" y="672" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_b3" value="&lt;b&gt;Patrones y Anomalías (Scikit-learn)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Isolation Forest + Z-score para identificar picos atípicos y consumo fantasma en horario nocturno.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FBBF24;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="926" y="672" width="320" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_b4" value="&lt;b&gt;Predicciones (Scikit-learn)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Gradient Boosting / Random Forest: pronóstico de demanda eléctrica 7–30 días con R², MAE e intervalos.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="672" width="314" height="124" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LAYER 4: DATA & EXTERNAL SERVICES ==================== -->
+        <mxCell id="layer4_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="1560" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="layer4_lbl" value="&lt;b style=&quot;font-size:13px&quot;&gt;4. DATOS Y SERVICIOS&lt;br&gt;EXTERNOS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#DDD6FE&quot;&gt;Persistencia &amp;amp; IA&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#4C1D95;fontColor=#FFFFFF;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="56" y="896" width="190" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_b1" value="&lt;b&gt;PostgreSQL (AWS RDS)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Usuarios, metadatos de datasets, estadísticas procesadas, historial de chats IA y reportes guardados.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="266" y="900" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_b2" value="&lt;b&gt;Storage de Archivos (S3 / data/)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Resguardo de CSV/Excel originales (raw), datasets depurados (processed) e informes PDF exportados.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="596" y="900" width="310" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_b3" value="&lt;b&gt;APIs de IA (Modelos LLM)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Interpretación de métricas, resúmenes ejecutivos automáticos, recomendaciones y chat en lenguaje natural.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#3B0764;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="926" y="900" width="320" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_b4" value="&lt;b&gt;APIs Externas de Datos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Open-Meteo API (temperatura y humedad horaria) + API de Tarifas Eléctricas y factores CO₂.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.5;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="900" width="314" height="124" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CROSS-CUTTING DEVOPS BAR ==================== -->
+        <mxCell id="devops_bar" value="&lt;b style=&quot;font-size:12px&quot;&gt;INFRAESTRUCTURA, CONTROL DE VERSIONES Y DESPLIEGUE:&lt;/b&gt;   Git + GitHub (Ramas &amp;amp; GitHub Actions CI/CD)   |   Frontend: Cloudflare Pages (CDN + HTTPS)   |   Backend &amp;amp; BD: AWS (ECS/EC2 + RDS PostgreSQL + S3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1074" width="1560" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ARROWS & COMMUNICATION LABELS ==================== -->
+        <!-- User <-> Layer 1 -->
+        <mxCell id="e_u_l1" value="HTTPS / Interacción UI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#06B6D4;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="user_actor" target="layer1_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1 -> Layer 2 (Request) -->
+        <mxCell id="e_l1_l2_req" value="1. Peticiones HTTPS REST (JSON / Multipart CSV·XLSX) + Bearer JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="360" as="sourcePoint" />
+            <mxPoint x="520" y="424" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- Layer 2 -> Layer 1 (Response) -->
+        <mxCell id="e_l2_l1_res" value="7. Respuestas JSON (KPIs, series gráficas, predicciones, insights IA y descargas PDF/CSV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1160" y="424" as="sourcePoint" />
+            <mxPoint x="1160" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Layer 2 -> Layer 3 (Invoke Analytics/ML) -->
+        <mxCell id="e_l2_l3_in" value="2. DataFrames crudos + reglas de limpieza y filtros" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#92400E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="588" as="sourcePoint" />
+            <mxPoint x="520" y="652" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- Layer 3 -> Layer 2 (Metrics & Predictions) -->
+        <mxCell id="e_l3_l2_out" value="4. Estadísticas, anomalías detectadas y pronósticos Scikit-learn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=2.5;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#065F46;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1160" y="652" as="sourcePoint" />
+            <mxPoint x="1160" y="588" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Layer 3 / 2 <-> Layer 4 (4 clean vertical connections) -->
+        <mxCell id="e_db" value="6. SQL / SQLAlchemy (TLS)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="421" y="816" as="sourcePoint" />
+            <mxPoint x="421" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_s3" value="3. Lectura / Escritura CSV·XLSX·PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="751" y="816" as="sourcePoint" />
+            <mxPoint x="751" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm" value="5. Prompt estadístico ↔ Explicación IA" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2.5;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1086" y="816" as="sourcePoint" />
+            <mxPoint x="1086" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ext" value="HTTPS GET (Clima &amp; Tarifas)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1423" y="816" as="sourcePoint" />
+            <mxPoint x="1423" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

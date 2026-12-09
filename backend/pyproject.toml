@@ -1,0 +1,9 @@
+[project]
+name = "datavision-energy-backend"
+version = "0.1.0"
+description = "Backend API de DataVision Energy (FastAPI + SQLAlchemy + ML/IA)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

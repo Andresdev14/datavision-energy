@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" modified="2026-11-19T00:46:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="datavision-folder-structure" name="Estructura de Carpetas — DataVision Energy">
+    <mxGraphModel dx="1620" dy="1140" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Header Banner -->
+        <mxCell id="header" value="&lt;b style=&quot;font-size:18px&quot;&gt;DATAVISION ENERGY — ESTRUCTURA DE CARPETAS Y RESPONSABILIDADES&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1&quot;&gt;Fase de Planificación (Sin código) · Frontend (React + TypeScript) | Backend (Python + FastAPI) | Documentación, Git/GitHub y Configuración&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#10B981;strokeWidth=2;fontColor=#F8FAFC;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Root Repository Node -->
+        <mxCell id="root_repo" value="&lt;b style=&quot;font-size:14px&quot;&gt;datavision-energy/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#E2E8F0&quot;&gt;Repositorio raíz del proyecto (Monorepo Git / GitHub)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#06B6D4;strokeWidth=2;fontColor=#F8FAFC;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="580" y="114" width="440" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors Root -> 3 Pillars -->
+        <mxCell id="edge_root_fe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="root_repo" target="col_fe_bg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="190" />
+              <mxPoint x="280" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_root_be" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="root_repo" target="col_be_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_root_doc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="root_repo" target="col_doc_bg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="190" />
+              <mxPoint x="1320" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== COLUMN 1: FRONTEND ==================== -->
+        <mxCell id="col_fe_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="480" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="col_fe_hdr" value="&lt;b style=&quot;font-size:14px&quot;&gt;frontend/ — React + TypeScript&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#BFDBFE&quot;&gt;Interfaz SPA, formularios, tablas, filtros y gráficas (Plotly / Chart.js)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#1E3A8A;fontColor=#FFFFFF;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="56" y="224" width="448" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_1" value="&lt;b&gt;src/components/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Componentes UI reutilizables: common (Button, Input, Badge, Modal), cards (KpiCard, AlertCard), charts (LoadForecast, Heatmap, Bar), tables y navigation (Sidebar, Topbar).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="294" width="440" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_2" value="&lt;b&gt;src/pages/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Las 7 pantallas principales: LoginPage, DashboardPage, DataImportPage, DataProcessingPage, AnalyticsPage, AiInsightsPage y ReportsHistoryPage.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="388" width="440" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_3" value="&lt;b&gt;src/layouts/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Plantillas estructurales reutilizables: AuthLayout (pantalla de inicio/registro) y DashboardLayout (Sidebar fijo + Topbar + área de contenido).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="478" width="440" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_4" value="&lt;b&gt;src/services/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Comunicación HTTP con FastAPI: apiClient (Axios + Bearer JWT), authService, datasetService, processingService, analyticsService, aiService y reportService.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="566" width="440" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_5" value="&lt;b&gt;src/hooks/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Custom Hooks React para estado y lógica reutilizable: useAuth, useDataset, useEnergyFilters, useAiChat y useExportReport.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="440" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_6" value="&lt;b&gt;src/interfaces/ (types/)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Definiciones e interfaces TypeScript estrictas: User, EnergyDataset, VariableProfile, EnergyKpi, AnomalyPoint, ForecastSeries, AiRecommendation y ReportItem.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="746" width="440" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_7" value="&lt;b&gt;src/assets/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Recursos visuales: logotipo SVG DataVision Energy, iconos vectoriales temáticos de energía/IA, ilustraciones y tokens CSS/Tailwind.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="840" width="440" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_8" value="&lt;b&gt;Raíz Frontend (App.tsx · main.tsx · Config)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#1E40AF&quot;&gt;public/ · App.tsx (rutas protegidas) · main.tsx · package.json · tsconfig.json · vite.config.ts · tailwind.config.ts&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#1E3A8A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="928" width="440" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_note" value="&lt;b&gt;Responsabilidad clave:&lt;/b&gt; Nunca ejecuta lógica ML/BD directa; consume la API REST tipada y presenta datos con alta claridad visual." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#1E3A8A;fontColor=#E0F2FE;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1016" width="440" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== COLUMN 2: BACKEND ==================== -->
+        <mxCell id="col_be_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="560" y="210" width="480" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="col_be_hdr" value="&lt;b style=&quot;font-size:14px&quot;&gt;backend/ — Python + FastAPI&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#A7F3D0&quot;&gt;API REST, limpieza Pandas/NumPy, ML Scikit-learn, IA LLM y PostgreSQL&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#065F46;fontColor=#FFFFFF;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="576" y="224" width="448" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_1" value="&lt;b&gt;app/routes/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Endpoints HTTP FastAPI organizados por módulo: auth_routes, dataset_routes, processing_routes, analytics_routes, ai_routes y report_routes.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="294" width="440" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="be_2" value="&lt;b&gt;app/services/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Núcleo de negocio y analítica: ingestion_service (CSV/Excel + Open-Meteo), cleaning_service (Pandas/NumPy), analytics_service, ml_service (IsolationForest + GradientBoosting), ai_service (LLM) y report_service (PDF/CSV).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="396" width="440" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="be_3" value="&lt;b&gt;app/schemas/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Contratos de datos Pydantic v2 para validación automática de entradas, serialización de respuestas JSON y generación de documentación Swagger/OpenAPI.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="516" width="440" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="be_4" value="&lt;b&gt;app/models/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Entidades ORM SQLAlchemy para PostgreSQL: User, DatasetMetadata, CleaningJob, AnalysisResult, AiConversation y ReportHistory.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="618" width="440" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_5" value="&lt;b&gt;app/utils/&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Helpers transversales: seguridad JWT y hashing bcrypt, validadores de esquema CSV/Excel, formateo de fechas ISO, manejo de archivos y logging.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="718" width="440" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_6" value="&lt;b&gt;data/ (raw/ · processed/ · samples/)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Almacenamiento estructurado local: archivos originales subidos (raw), datasets depurados y enriquecidos (processed) y conjunto de ejemplo energético (samples).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7B7;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="818" width="440" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="be_7" value="&lt;b&gt;Núcleo y Dependencias Backend&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#065F46&quot;&gt;app/main.py · app/config.py · app/database.py · requirements.txt · pyproject.toml · alembic/&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#10B981;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#064E3B;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="924" width="440" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="be_note" value="&lt;b&gt;Responsabilidad clave:&lt;/b&gt; Separa rutas HTTP, validación Pydantic, servicios analíticos/ML y acceso a PostgreSQL bajo arquitectura limpia." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#065F46;fontColor=#ECFDF5;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1016" width="440" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== COLUMN 3: DOCS & CONFIG ==================== -->
+        <mxCell id="col_doc_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="210" width="480" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="col_doc_hdr" value="&lt;b style=&quot;font-size:14px&quot;&gt;Documentación, Git/GitHub y Configuración&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DDD6FE&quot;&gt;Gobernanza del repositorio, dependencias, entornos y despliegue&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#4C1D95;fontColor=#FFFFFF;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1096" y="224" width="448" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc_1" value="&lt;b&gt;README.md&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Documentación central: descripción de DataVision Energy, problemática, stack tecnológico, estructura del proyecto, pasos de instalación local y capturas de pantallas.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C4B5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="294" width="440" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_2" value="&lt;b&gt;Git (.gitignore · Ramas · Commits)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Exclusión segura de .env, node_modules, __pycache__, venv y archivos sensibles. Flujo de ramas: main (producción), develop (integración) y feature/* (módulos).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C4B5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="414" width="440" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_3" value="&lt;b&gt;GitHub (.github/workflows/ci.yml)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Repositorio remoto, gestión de Issues/Projects, Pull Requests protegidos y CI/CD con GitHub Actions para validación automática (ESLint, TypeScript, pytest, ruff).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C4B5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="534" width="440" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_4" value="&lt;b&gt;Dependencias y Configuración Global&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;.env.example (DATABASE_URL, JWT_SECRET, LLM_API_KEY, OPEN_METEO_URL) · docker-compose.yml (PostgreSQL + Backend + Frontend) · package.json · requirements.txt.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C4B5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="654" width="440" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_5" value="&lt;b&gt;docs/ (Entregables de Planificación)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#334155&quot;&gt;Documento de definición de la solución, diagramas Draw.io (estructura de carpetas y arquitectura), diccionario del dataset y enlaces al diseño/prototipo en Figma.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C4B5FD;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#0F172A;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="780" width="440" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_6" value="&lt;b&gt;Despliegue en la Nube (AWS / Cloudflare)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#4C1D95&quot;&gt;Cloudflare Pages (CDN Frontend React) · AWS ECS/EC2 (API FastAPI) · AWS RDS (PostgreSQL) · AWS S3 (datasets y reportes PDF).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=1.5;align=left;spacingLeft=12;spacingRight=10;fontColor=#3B0764;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="900" width="440" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="doc_note" value="&lt;b&gt;Responsabilidad clave:&lt;/b&gt; Garantiza trazabilidad, reproducibilidad del entorno, seguridad de credenciales y despliegue continuo." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4C1D95;strokeColor=#4C1D95;fontColor=#F5F3FF;fontSize=11;align=left;spacingLeft=12;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="1016" width="440" height="54" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
