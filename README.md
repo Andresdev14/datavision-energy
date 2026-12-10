@@ -11,7 +11,7 @@ Plataforma inteligente de análisis, detección de desperdicios y predicción de
 | **D1** | Monorepo, esquema relacional (6 tablas ORM) y autenticación JWT en FastAPI | **Completada** |
 | **D2** | Ingesta CSV/Excel, APIs externas (Open-Meteo / Tarifas) y limpieza con Pandas/NumPy | **Completada** |
 | **D3** | Motor analítico, Isolation Forest, pronóstico Scikit-learn, módulo IA (LLM) e informes | **Completada** |
-| **D4** | Frontend SPA en React + TypeScript (7 pantallas + gráficas Plotly/Chart.js) | Pendiente |
+| **D4** | Frontend SPA en React + TypeScript (7 pantallas + gráficas Chart.js + Tailwind CSS) | **Completada** |
 | **D5** | Pruebas E2E, CI/CD y despliegue (Cloudflare Pages + AWS) | Pendiente |
 
 ---
@@ -45,6 +45,7 @@ Plataforma inteligente de análisis, detección de desperdicios y predicción de
 
 ## Cómo Ejecutar Localmente
 
+### 1. Backend (FastAPI + Scikit-learn)
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
@@ -52,9 +53,24 @@ cd backend
 Documentación interactiva Swagger UI: **http://127.0.0.1:8000/docs**  
 Usuario demo: `andres.montero@datavision.energy` / `DataVision2026!`
 
+### 2. Frontend (React + TypeScript + Vite)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Aplicación web SPA: **http://localhost:5173**
+
 ## Ejecutar Pruebas Automatizadas
 
 ```powershell
+# Backend
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
+
+# Frontend
+cd frontend
+npm run typecheck
+npm test
+npm run build
 ```

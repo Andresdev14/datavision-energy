@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0b1120;
+    color: #f1f5f9;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #111827;
+  }
+}
+
+@layer utilities {
+  .dv-panel {
+    @apply rounded-xl border border-subtle bg-card shadow-lg shadow-black/20;
+  }
+
+  .dv-input {
+    @apply w-full rounded-lg border border-strong bg-surface px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
+  }
+}

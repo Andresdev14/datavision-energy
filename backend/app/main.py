@@ -68,7 +68,7 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
-        "stage": "D3",
+        "stage": "D4",
         "database": "connected",
     }
 
