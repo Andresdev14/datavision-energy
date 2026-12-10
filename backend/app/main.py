@@ -1,15 +1,16 @@
 """Punto de entrada principal de FastAPI para DataVision Energy."""
 
+from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.config import BASE_DIR, settings
+from app.config import BASE_DIR, settings, validate_production_security
 from app.database import SessionLocal, get_db, init_db
 from app.routes import (
     ai_routes,
@@ -31,6 +32,7 @@ def _ensure_data_directories() -> None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Inicializa directorios, dataset de muestra, esquema relacional y usuario demo."""
+    validate_production_security(settings)
     _ensure_data_directories()
     ensure_sample_energy_csv(BASE_DIR / "data" / "samples")
     init_db()
@@ -47,18 +49,31 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.3.0",
+    version="1.0.0",
     description="API RESTful inteligente para análisis, limpieza, predicción e interpretación de consumo energético.",
     lifespan=lifespan,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=settings.allowed_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Agrega encabezados HTTP defensivos en todas las respuestas de la API."""
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    return response
 
 
 @app.get("/health", tags=["System"], summary="Estado de salud del servicio y base de datos")
@@ -68,7 +83,8 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
-        "stage": "D4",
+        "version": "1.0.0",
+        "stage": "D5",
         "database": "connected",
     }
 

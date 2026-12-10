@@ -12,7 +12,7 @@ Plataforma inteligente de análisis, detección de desperdicios y predicción de
 | **D2** | Ingesta CSV/Excel, APIs externas (Open-Meteo / Tarifas) y limpieza con Pandas/NumPy | **Completada** |
 | **D3** | Motor analítico, Isolation Forest, pronóstico Scikit-learn, módulo IA (LLM) e informes | **Completada** |
 | **D4** | Frontend SPA en React + TypeScript (7 pantallas + gráficas Chart.js + Tailwind CSS) | **Completada** |
-| **D5** | Pruebas E2E, CI/CD y despliegue (Cloudflare Pages + AWS) | Pendiente |
+| **D5** | Pruebas E2E, contenerización Docker/Nginx, seguridad, CI/CD y despliegue (Cloudflare Pages + AWS) | **Completada** |
 
 ---
 
@@ -45,7 +45,17 @@ Plataforma inteligente de análisis, detección de desperdicios y predicción de
 
 ## Cómo Ejecutar Localmente
 
-### 1. Backend (FastAPI + Scikit-learn)
+### Opción A — Stack Completo con Docker Compose (Recomendada)
+```powershell
+docker compose up --build -d
+```
+- Aplicación Frontend SPA (Nginx): **http://localhost:8080**
+- Backend API Swagger UI: **http://localhost:8000/docs**
+- Base de datos PostgreSQL 16: `localhost:5432`
+
+### Opción B — Ejecución Nativa en Desarrollo
+
+#### 1. Backend (FastAPI + Scikit-learn)
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
@@ -53,7 +63,7 @@ cd backend
 Documentación interactiva Swagger UI: **http://127.0.0.1:8000/docs**  
 Usuario demo: `andres.montero@datavision.energy` / `DataVision2026!`
 
-### 2. Frontend (React + TypeScript + Vite)
+#### 2. Frontend (React + TypeScript + Vite)
 ```powershell
 cd frontend
 npm install
@@ -61,14 +71,20 @@ npm run dev
 ```
 Aplicación web SPA: **http://localhost:5173**
 
+## Despliegue en la Nube y Planificación
+
+- Guía de producción (**Cloudflare Pages + AWS ECS Fargate + RDS PostgreSQL**): [`docs/DEPLOYMENT_CLOUDFLARE_AWS.md`](./docs/DEPLOYMENT_CLOUDFLARE_AWS.md)
+- Plantilla AWS ECS Task Definition: [`deploy/aws/ecs-task-definition.json`](./deploy/aws/ecs-task-definition.json)
+- Documentación de planificación y arquitectura (Etapas 01–05): carpeta [`docs/`](./docs/)
+
 ## Ejecutar Pruebas Automatizadas
 
 ```powershell
-# Backend
+# Backend (incluye D1-D3 y flujo E2E D5)
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 
-# Frontend
+# Frontend (typecheck, Vitest + E2E y build de producción)
 cd frontend
 npm run typecheck
 npm test

@@ -65,3 +65,16 @@ jobs:
 
       - name: Production Vite build
         run: npm run build
+
+      - name: Verify Cloudflare Pages build artifacts
+        run: test -f dist/index.html && test -f dist/_redirects && test -f dist/_headers
+
+  docker-compose-validate:
+    name: Docker Compose Configuration Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
