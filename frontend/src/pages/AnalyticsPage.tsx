@@ -1,5 +1,14 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { AlertTriangle, Cpu, Filter, RefreshCw, Thermometer } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  AlertTriangle,
+  Cpu,
+  Download,
+  Filter,
+  Layers,
+  RefreshCw,
+  Search,
+  Thermometer,
+} from "lucide-react";
 import { LoadForecastChart } from "../components/charts/LoadForecastChart";
 import { WasteHeatmap } from "../components/charts/WasteHeatmap";
 import { ZoneBarChart } from "../components/charts/ZoneBarChart";
@@ -27,6 +36,8 @@ export function AnalyticsPage() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [chartMode, setChartMode] = useState<"zones" | "tariffs">("zones");
+  const [anomalyQuery, setAnomalyQuery] = useState("");
+  const [severityFilter, setSeverityFilter] = useState<"all" | "crítica" | "advertencia">("all");
   const [loading, setLoading] = useState(false);
   const [retraining, setRetraining] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -89,6 +100,46 @@ export function AnalyticsPage() {
     }
   }
 
+  const filteredAnomalies = useMemo(() => {
+    const items = data?.anomalies ?? [];
+    const q = anomalyQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      if (severityFilter !== "all" && item.severity !== severityFilter) return false;
+      if (!q) return true;
+      return (
+        item.zona_circuito.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q)
+      );
+    });
+  }, [data?.anomalies, anomalyQuery, severityFilter]);
+
+  function handleExportAnomaliesCsv() {
+    if (filteredAnomalies.length === 0) return;
+    const header = "timestamp,zona_circuito,categoria,severidad,kwh_consumo,exceso_kwh,desperdicio_usd,descripcion";
+    const rows = filteredAnomalies.map((a) =>
+      [
+        a.timestamp,
+        `"${a.zona_circuito.replace(/"/g, '""')}"`,
+        `"${a.category.replace(/"/g, '""')}"`,
+        a.severity,
+        a.kwh_consumo.toFixed(2),
+        a.excess_kwh.toFixed(2),
+        a.estimated_waste_usd.toFixed(2),
+        `"${a.description.replace(/"/g, '""')}"`,
+      ].join(",")
+    );
+    const csvBlob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(csvBlob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `anomalias_${activeDataset?.name ?? "datavision"}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   const anomalyColumns: TableColumn<AnomalyItem>[] = [
     {
       key: "ts",
@@ -124,7 +175,7 @@ export function AnalyticsPage() {
       key: "waste",
       header: "Desperdicio USD",
       align: "right",
-      render: (a) => <span className="font-mono">\${a.estimated_waste_usd.toFixed(2)}</span>,
+      render: (a) => <span className="font-mono">{`$${a.estimated_waste_usd.toFixed(2)}`}</span>,
     },
   ];
 
@@ -345,17 +396,80 @@ export function AnalyticsPage() {
                 </div>
               </section>
 
-              <section className="dv-panel space-y-4 p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              {data.forecast.cluster_profiles.length > 0 && (
+                <section className="dv-panel space-y-3 p-5">
                   <h2 className="flex items-center gap-2 text-base font-semibold text-slate-100">
-                    <AlertTriangle className="h-4 w-4 text-amber-400" />
-                    Anomalías Detectadas por {data.model_metrics.anomaly_model}
+                    <Layers className="h-4 w-4 text-cyan-400" />
+                    Perfiles Diarios Descubiertos (K-Means Clustering)
                   </h2>
-                  <Badge variant="danger">{data.anomalies.length} eventos</Badge>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {data.forecast.cluster_profiles.map((cluster, idx) => (
+                      <div
+                        key={cluster.cluster_id ?? idx}
+                        className="rounded-xl border border-subtle bg-surface/75 p-4 text-xs"
+                      >
+                        <p className="font-semibold text-slate-100">
+                          {cluster.label ?? `Cluster #${idx + 1}`}
+                        </p>
+                        <p className="mt-2 font-mono text-lg font-bold text-emerald-300">
+                          {(cluster.avg_daily_kwh ?? 0).toLocaleString("es-CO")} kWh/día
+                        </p>
+                        <p className="mt-1 text-slate-400">
+                          Frecuencia observada: {cluster.days_count ?? 0} días
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <section className="dv-panel space-y-4 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <h2 className="flex items-center gap-2 text-base font-semibold text-slate-100">
+                      <AlertTriangle className="h-4 w-4 text-amber-400" />
+                      Anomalías Detectadas por {data.model_metrics.anomaly_model}
+                    </h2>
+                    <Badge variant="danger">{filteredAnomalies.length} eventos</Badge>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+                      <input
+                        type="text"
+                        value={anomalyQuery}
+                        onChange={(e) => setAnomalyQuery(e.target.value)}
+                        placeholder="Buscar zona o categoría..."
+                        className="dv-input py-1.5 pl-8 text-xs w-48"
+                      />
+                    </div>
+                    <select
+                      aria-label="Filtrar por severidad"
+                      value={severityFilter}
+                      onChange={(e) =>
+                        setSeverityFilter(e.target.value as "all" | "crítica" | "advertencia")
+                      }
+                      className="dv-input py-1.5 text-xs w-36"
+                    >
+                      <option value="all">Todas</option>
+                      <option value="crítica">Solo críticas</option>
+                      <option value="advertencia">Advertencias</option>
+                    </select>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={filteredAnomalies.length === 0}
+                      icon={<Download className="h-3.5 w-3.5" />}
+                      onClick={handleExportAnomaliesCsv}
+                    >
+                      Exportar CSV
+                    </Button>
+                  </div>
                 </div>
                 <DataTable
                   columns={anomalyColumns}
-                  rows={data.anomalies}
+                  rows={filteredAnomalies}
                   rowKey={(a, idx) => `${a.timestamp}-${a.zona_circuito}-${idx}`}
                   emptyMessage="Sin anomalías registradas bajo los filtros actuales."
                 />

@@ -9,6 +9,7 @@ import { DataImportPage } from "./pages/DataImportPage";
 import { DataProcessingPage } from "./pages/DataProcessingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ReportsHistoryPage } from "./pages/ReportsHistoryPage";
+import { SimulatorBenchmarkPage } from "./pages/SimulatorBenchmarkPage";
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { user, isAuthLoading } = useAppContext();
@@ -61,6 +62,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <AnalyticsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/simulator"
+        element={
+          <ProtectedRoute>
+            <SimulatorBenchmarkPage />
           </ProtectedRoute>
         }
       />

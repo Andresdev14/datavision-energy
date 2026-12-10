@@ -2,7 +2,11 @@ import type {
   AnalyticsDashboardResponse,
   AnalyticsFilterParams,
   AnomalyItem,
+  DatasetComparisonResponse,
+  EfficiencyScoreResponse,
   ForecastSummary,
+  WhatIfSimulationRequest,
+  WhatIfSimulationResponse,
 } from "../interfaces";
 import { apiRequest } from "./apiClient";
 
@@ -47,6 +51,33 @@ export const analyticsService = {
   getForecast(datasetId: number, horizonDays = 7): Promise<ForecastSummary> {
     return apiRequest<ForecastSummary>(
       `/api/v1/analytics/${datasetId}/forecast?horizon_days=${horizonDays}`,
+      { method: "GET" }
+    );
+  },
+
+  getEfficiencyScore(
+    datasetId: number,
+    monthlyBudgetUsd = 3500
+  ): Promise<EfficiencyScoreResponse> {
+    return apiRequest<EfficiencyScoreResponse>(
+      `/api/v1/analytics/${datasetId}/efficiency-score?monthly_budget_usd=${monthlyBudgetUsd}`,
+      { method: "GET" }
+    );
+  },
+
+  simulateWhatIf(
+    datasetId: number,
+    payload: WhatIfSimulationRequest
+  ): Promise<WhatIfSimulationResponse> {
+    return apiRequest<WhatIfSimulationResponse>(`/api/v1/analytics/${datasetId}/simulate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  compareDatasets(datasetAId: number, datasetBId: number): Promise<DatasetComparisonResponse> {
+    return apiRequest<DatasetComparisonResponse>(
+      `/api/v1/analytics/compare?dataset_a_id=${datasetAId}&dataset_b_id=${datasetBId}`,
       { method: "GET" }
     );
   },

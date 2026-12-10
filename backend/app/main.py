@@ -49,7 +49,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title=settings.app_name,
-    version="1.0.0",
+    version="1.1.0",
     description="API RESTful inteligente para análisis, limpieza, predicción e interpretación de consumo energético.",
     lifespan=lifespan,
 )
@@ -83,7 +83,7 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "stage": "D5",
         "database": "connected",
     }

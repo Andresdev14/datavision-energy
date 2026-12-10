@@ -230,11 +230,10 @@ export interface ForecastPoint {
 }
 
 export interface ClusterProfileItem {
-  cluster?: number;
-  profile_name?: string;
-  avg_kwh?: number;
-  avg_temp_c?: number | null;
-  sample_pct?: number;
+  cluster_id?: number;
+  label?: string;
+  days_count?: number;
+  avg_daily_kwh?: number;
 }
 
 export interface ForecastSummary {
@@ -369,4 +368,96 @@ export interface ReportListResponse {
   last_export_format: string | null;
   last_export_at: string | null;
   items: ReportItemResponse[];
+}
+
+export interface EfficiencyBreakdownItem {
+  metric: string;
+  score: number;
+  max_score: number;
+  status: string;
+}
+
+export interface BudgetAlertItem {
+  level: "ok" | "warning" | "critical";
+  title: string;
+  detail: string;
+}
+
+export interface EfficiencyScoreResponse {
+  dataset_id: number;
+  dataset_name: string;
+  overall_score: number;
+  grade: "A" | "B" | "C" | "D";
+  monthly_projected_kwh: number;
+  monthly_projected_cost_usd: number;
+  monthly_budget_usd: number;
+  budget_utilization_pct: number;
+  budget_status: "dentro_presupuesto" | "riesgo" | "excedido";
+  breakdown: EfficiencyBreakdownItem[];
+  alerts: BudgetAlertItem[];
+}
+
+export interface WhatIfSimulationRequest {
+  night_hvac_reduction_pct: number;
+  peak_load_shift_pct: number;
+  solar_pv_capacity_kwp: number;
+  target_power_factor: number;
+  capex_investment_usd: number;
+}
+
+export interface HourlySimulationPoint {
+  hour_label: string;
+  baseline_kwh: number;
+  optimized_kwh: number;
+  solar_offset_kwh: number;
+}
+
+export interface SimulationLeverImpact {
+  lever: string;
+  saved_kwh_month: number;
+  saved_usd_month: number;
+}
+
+export interface WhatIfSimulationResponse {
+  dataset_id: number;
+  baseline_monthly_kwh: number;
+  projected_monthly_kwh: number;
+  saved_monthly_kwh: number;
+  savings_pct: number;
+  baseline_monthly_cost_usd: number;
+  projected_monthly_cost_usd: number;
+  saved_monthly_usd: number;
+  reactive_penalty_avoided_usd: number;
+  annual_savings_usd: number;
+  co2_avoided_monthly_kg: number;
+  equivalent_trees_planted: intOrNumber;
+  payback_months: number | null;
+  roi_3yr_pct: number;
+  hourly_profile: HourlySimulationPoint[];
+  levers: SimulationLeverImpact[];
+}
+
+type intOrNumber = number;
+
+export interface ZoneComparisonRow {
+  zona_circuito: string;
+  dataset_a_kwh: number;
+  dataset_b_kwh: number;
+  delta_pct: number;
+}
+
+export interface DatasetComparisonResponse {
+  dataset_a_id: number;
+  dataset_a_name: string;
+  dataset_b_id: number;
+  dataset_b_name: string;
+  kpis_a: EnergyKpis;
+  kpis_b: EnergyKpis;
+  kwh_delta_pct: number;
+  cost_delta_pct: number;
+  peak_kw_delta_pct: number;
+  phantom_waste_delta_pct: number;
+  efficiency_winner: string;
+  executive_verdict: string;
+  zone_comparison: ZoneComparisonRow[];
 }

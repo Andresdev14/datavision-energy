@@ -35,6 +35,12 @@ export const datasetService = {
     });
   },
 
+  loadBenchmark(): Promise<DatasetUploadResponse> {
+    return apiRequest<DatasetUploadResponse>("/api/v1/datasets/load-benchmark", {
+      method: "POST",
+    });
+  },
+
   preview(
     datasetId: number,
     version: "auto" | "raw" | "processed" = "auto",
