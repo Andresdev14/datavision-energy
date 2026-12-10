@@ -36,3 +36,45 @@ jobs:
           JWT_SECRET_KEY: ci-test-secret-key-32-bytes-minimum-length
           SEED_DEMO_USER: "false"
         run: pytest -v
+
+  frontend-build-and-test:
+    name: Frontend React + TypeScript Build & Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run Vitest suite
+        run: npm test
+
+      - name: Production Vite build
+        run: npm run build
+
+      - name: Verify Cloudflare Pages build artifacts
+        run: test -f dist/index.html && test -f dist/_redirects && test -f dist/_headers
+
+  docker-compose-validate:
+    name: Docker Compose Configuration Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet

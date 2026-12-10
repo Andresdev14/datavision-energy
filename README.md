@@ -9,60 +9,84 @@ Plataforma inteligente de análisis, detección de desperdicios y predicción de
 | Sub-Etapa | Alcance | Estado |
 |---|---|---|
 | **D1** | Monorepo, esquema relacional (6 tablas ORM) y autenticación JWT en FastAPI | **Completada** |
-| **D2** | Ingesta CSV/Excel, APIs externas (Open-Meteo / Tarifas) y limpieza con Pandas/NumPy | Pendiente |
-| **D3** | Motor analítico, Isolation Forest, pronóstico Scikit-learn, módulo IA (LLM) e informes | Pendiente |
-| **D4** | Frontend SPA en React + TypeScript (7 pantallas + gráficas Plotly/Chart.js) | Pendiente |
-| **D5** | Pruebas E2E, CI/CD y despliegue (Cloudflare Pages + AWS) | Pendiente |
+| **D2** | Ingesta CSV/Excel, APIs externas (Open-Meteo / Tarifas) y limpieza con Pandas/NumPy | **Completada** |
+| **D3** | Motor analítico, Isolation Forest, pronóstico Scikit-learn, módulo IA (LLM) e informes | **Completada** |
+| **D4** | Frontend SPA en React + TypeScript (7 pantallas + gráficas Chart.js + Tailwind CSS) | **Completada** |
+| **D5** | Pruebas E2E, contenerización Docker/Nginx, seguridad, CI/CD y despliegue (Cloudflare Pages + AWS) | **Completada** |
 
 ---
 
-## Arquitectura de Sub-Etapa D1 Implementada
+## Endpoints Implementados (D1 + D2 + D3)
 
-- **Entidades ORM (`backend/app/models/`):** `users`, `datasets`, `cleaning_jobs`, `analysis_results`, `ai_conversations`, `reports`.
-- **Seguridad y Autenticación (`backend/app/routes/auth_routes.py`):**
-  - `POST /api/v1/auth/register` — Registro con hash `bcrypt` y emisión de JWT (`201 Created`).
-  - `POST /api/v1/auth/login` — Inicio de sesión JSON (`200 OK`).
-  - `POST /api/v1/auth/token` — Flujo OAuth2 Password Form compatible con Swagger UI (`/docs`).
-  - `GET /api/v1/auth/me` — Perfil del usuario autenticado vía Bearer JWT.
-  - `POST /api/v1/auth/recover` y `POST /api/v1/auth/reset-password` — Recuperación de contraseña con token temporal de un solo uso.
-  - `GET /health` — Verificación de estado del servicio y conexión activa a base de datos.
+### Autenticación (`/api/v1/auth`)
+- `POST /api/v1/auth/register` · `POST /api/v1/auth/login` · `POST /api/v1/auth/token`
+- `GET /api/v1/auth/me` · `POST /api/v1/auth/recover` · `POST /api/v1/auth/reset-password`
+
+### Importación y Fuentes Externas (`/api/v1/datasets`)
+- `POST /api/v1/datasets/upload` · `POST /api/v1/datasets/load-sample`
+- `GET /api/v1/datasets/` · `GET /api/v1/datasets/{id}` · `GET /api/v1/datasets/{id}/preview`
+- `POST /api/v1/datasets/{id}/sync-external` · `DELETE /api/v1/datasets/{id}`
+
+### Procesamiento y Limpieza (`/api/v1/processing`)
+- `GET /api/v1/processing/{id}/profile` · `POST /api/v1/processing/{id}/clean` · `GET /api/v1/processing/{id}/history`
+
+### Analítica, Anomalías y Pronóstico ML (`/api/v1/analytics`)
+- `POST /api/v1/analytics/{id}/run` · `GET /api/v1/analytics/{id}/dashboard` (filtros por fecha, sede, zona y tarifa)
+- `GET /api/v1/analytics/{id}/anomalies` (*Isolation Forest*) · `GET /api/v1/analytics/{id}/forecast` (*Gradient Boosting*)
+
+### Inteligencia Artificial (`/api/v1/ai`)
+- `GET /api/v1/ai/{id}/insights` — Resumen ejecutivo automático y recomendaciones cuantificadas
+- `POST /api/v1/ai/{id}/chat` · `GET /api/v1/ai/{id}/conversations` — Consultas en lenguaje natural
+
+### Informes e Historial (`/api/v1/reports`)
+- `POST /api/v1/reports/{id}/generate` · `GET /api/v1/reports/` · `GET /api/v1/reports/{report_id}` · `GET /api/v1/reports/{report_id}/download` (PDF, XLSX, CSV, JSON)
 
 ---
 
-## Cómo Ejecutar el Backend Localmente
+## Cómo Ejecutar Localmente
 
-### Opción A: Modo local directo (SQLite por defecto en `backend/.env`)
+### Opción A — Stack Completo con Docker Compose (Recomendada)
+```powershell
+docker compose up --build -d
+```
+- Aplicación Frontend SPA (Nginx): **http://localhost:8080**
+- Backend API Swagger UI: **http://localhost:8000/docs**
+- Base de datos PostgreSQL 16: `localhost:5432`
+
+### Opción B — Ejecución Nativa en Desarrollo
+
+#### 1. Backend (FastAPI + Scikit-learn)
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
-Luego abre la documentación interactiva en **http://127.0.0.1:8000/docs**.
+Documentación interactiva Swagger UI: **http://127.0.0.1:8000/docs**  
+Usuario demo: `andres.montero@datavision.energy` / `DataVision2026!`
 
-### Opción B: Con PostgreSQL 16 (Docker Desktop iniciado)
-1. En la raíz del proyecto ejecuta:
-   ```powershell
-   docker compose up -d db
-   ```
-2. En `backend/.env`, cambia `DATABASE_URL` a:
-   ```env
-   DATABASE_URL=postgresql+psycopg://datavision:datavision@localhost:5432/datavision_energy
-   ```
-3. Inicia FastAPI:
-   ```powershell
-   cd backend
-   .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-   ```
+#### 2. Frontend (React + TypeScript + Vite)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Aplicación web SPA: **http://localhost:5173**
 
-### Credenciales Demo (Desarrollo)
-Al iniciar el servidor en modo `development` (`SEED_DEMO_USER=true`), se crea automáticamente el usuario de demostración alineado con el diseño de Figma:
-- **Correo:** `andres.montero@datavision.energy`
-- **Contraseña:** `DataVision2026!`
+## Despliegue en la Nube y Planificación
 
----
+- Guía de producción (**Cloudflare Pages + AWS ECS Fargate + RDS PostgreSQL**): [`docs/DEPLOYMENT_CLOUDFLARE_AWS.md`](./docs/DEPLOYMENT_CLOUDFLARE_AWS.md)
+- Plantilla AWS ECS Task Definition: [`deploy/aws/ecs-task-definition.json`](./deploy/aws/ecs-task-definition.json)
+- Documentación de planificación y arquitectura (Etapas 01–05): carpeta [`docs/`](./docs/)
 
 ## Ejecutar Pruebas Automatizadas
 
 ```powershell
+# Backend (incluye D1-D3 y flujo E2E D5)
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
+
+# Frontend (typecheck, Vitest + E2E y build de producción)
+cd frontend
+npm run typecheck
+npm test
+npm run build
 ```
