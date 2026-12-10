@@ -9,10 +9,12 @@ import type {
   AiInsightsResponse,
   AnalyticsDashboardResponse,
   DatasetRecord,
+  EfficiencyScoreResponse,
   ReportItemResponse,
   ReportListResponse,
   TokenResponse,
   UserProfile,
+  WhatIfSimulationResponse,
 } from "../interfaces";
 
 vi.mock("react-chartjs-2", () => ({
@@ -208,6 +210,60 @@ describe("Flujo E2E Frontend DataVision Energy", () => {
       if (url.includes("/api/v1/analytics/10/dashboard")) {
         return jsonResponse(MOCK_DASHBOARD);
       }
+      if (url.includes("/api/v1/analytics/10/efficiency-score")) {
+        const scoreResp: EfficiencyScoreResponse = {
+          dataset_id: 10,
+          dataset_name: "Planta Norte 2026",
+          overall_score: 76.5,
+          grade: "B",
+          monthly_projected_kwh: 55350,
+          monthly_projected_cost_usd: 9362,
+          monthly_budget_usd: 3500,
+          budget_utilization_pct: 267.5,
+          budget_status: "excedido",
+          breakdown: [
+            { metric: "Control de Carga Nocturna", score: 17.5, max_score: 25, status: "Óptimo" },
+          ],
+          alerts: [
+            {
+              level: "critical",
+              title: "Presupuesto mensual proyectado excedido",
+              detail: "Supera la meta mensual definida.",
+            },
+          ],
+        };
+        return jsonResponse(scoreResp);
+      }
+      if (url.endsWith("/api/v1/analytics/10/simulate") && method === "POST") {
+        const simResp: WhatIfSimulationResponse = {
+          dataset_id: 10,
+          baseline_monthly_kwh: 55350,
+          projected_monthly_kwh: 38200,
+          saved_monthly_kwh: 17150,
+          savings_pct: 31.0,
+          baseline_monthly_cost_usd: 9362,
+          projected_monthly_cost_usd: 6150,
+          saved_monthly_usd: 3212,
+          reactive_penalty_avoided_usd: 145,
+          annual_savings_usd: 38544,
+          co2_avoided_monthly_kg: 6345.5,
+          equivalent_trees_planted: 3626,
+          payback_months: 5.8,
+          roi_3yr_pct: 525.1,
+          hourly_profile: [
+            { hour_label: "00:00", baseline_kwh: 60, optimized_kwh: 42, solar_offset_kwh: 0 },
+            { hour_label: "12:00", baseline_kwh: 95, optimized_kwh: 45, solar_offset_kwh: 40 },
+          ],
+          levers: [
+            {
+              lever: "Autogeneración Solar Fotovoltaica",
+              saved_kwh_month: 11200,
+              saved_usd_month: 1980,
+            },
+          ],
+        };
+        return jsonResponse(simResp);
+      }
       if (url.endsWith("/api/v1/ai/10/insights")) {
         return jsonResponse(MOCK_INSIGHTS);
       }
@@ -330,5 +386,24 @@ describe("Flujo E2E Frontend DataVision Energy", () => {
     await waitFor(() => {
       expect(screen.getByText(/RPT-20261209-001/i)).toBeInTheDocument();
     });
+  });
+
+  it("renderiza Simulador What-If & ROI Solar con ahorros y payback calculados", async () => {
+    localStorage.setItem("datavision_energy_jwt", "mock-jwt-token-d5");
+    localStorage.setItem("datavision_active_dataset_id", "10");
+
+    render(
+      <AppProvider>
+        <MemoryRouter initialEntries={["/simulator"]}>
+          <AppRoutes />
+        </MemoryRouter>
+      </AppProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Ahorro Económico Proyectado")).toBeInTheDocument();
+    });
+    expect(screen.getByText(/3212\.00\/mes/i)).toBeInTheDocument();
+    expect(screen.getByText(/5\.8 meses/i)).toBeInTheDocument();
   });
 });

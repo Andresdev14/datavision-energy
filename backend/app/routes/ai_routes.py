@@ -61,3 +61,23 @@ def list_ai_conversations(
 ) -> list[AiConversationSummary]:
     """Devuelve el historial de consultas IA realizadas sobre un dataset."""
     return AiService(db).list_conversations(dataset_id=dataset_id, user_id=current_user.id)
+
+
+@router.get(
+    "/{dataset_id}/conversations/{conversation_id}",
+    response_model=AiChatResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Recuperar historial de mensajes de una conversación IA",
+)
+def get_ai_conversation(
+    dataset_id: int,
+    conversation_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> AiChatResponse:
+    """Devuelve los mensajes guardados para reanudar una conversación en DataVision AI."""
+    return AiService(db).get_conversation(
+        dataset_id=dataset_id,
+        conversation_id=conversation_id,
+        user_id=current_user.id,
+    )

@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LineChart,
   LogOut,
+  SlidersHorizontal,
   UploadCloud,
   X,
 } from "lucide-react";
@@ -25,6 +26,11 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/import", label: "Importación de datos", icon: <UploadCloud className="h-4 w-4" /> },
   { to: "/processing", label: "Procesamiento y limpieza", icon: <Filter className="h-4 w-4" /> },
   { to: "/analytics", label: "Análisis y predicciones", icon: <LineChart className="h-4 w-4" /> },
+  {
+    to: "/simulator",
+    label: "Simulador ROI y Comparador",
+    icon: <SlidersHorizontal className="h-4 w-4" />,
+  },
   { to: "/ai", label: "DataVision AI", icon: <Bot className="h-4 w-4" />, accentAi: true },
   { to: "/reports", label: "Informes e historial", icon: <FileText className="h-4 w-4" /> },
 ];

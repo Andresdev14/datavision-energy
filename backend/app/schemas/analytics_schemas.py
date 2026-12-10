@@ -116,3 +116,111 @@ class AnalyticsDashboardResponse(BaseModel):
     forecast: ForecastSummary
     model_metrics: ModelMetrics
     created_at: datetime
+
+
+class EfficiencyBreakdownItem(BaseModel):
+    """Desglose de puntuación por dimensión de eficiencia energética."""
+
+    metric: str
+    score: float
+    max_score: float
+    status: str
+
+
+class BudgetAlertItem(BaseModel):
+    """Alerta operativa o financiera generada sobre el consumo proyectado."""
+
+    level: Literal["ok", "warning", "critical"]
+    title: str
+    detail: str
+
+
+class EfficiencyScoreResponse(BaseModel):
+    """Índice compuesto de eficiencia energética (0-100) y seguimiento presupuestal."""
+
+    dataset_id: int
+    dataset_name: str
+    overall_score: float
+    grade: Literal["A", "B", "C", "D"]
+    monthly_projected_kwh: float
+    monthly_projected_cost_usd: float
+    monthly_budget_usd: float
+    budget_utilization_pct: float
+    budget_status: Literal["dentro_presupuesto", "riesgo", "excedido"]
+    breakdown: list[EfficiencyBreakdownItem]
+    alerts: list[BudgetAlertItem]
+
+
+class WhatIfSimulationRequest(BaseModel):
+    """Parámetros interactivos para simular ahorro energético, solar PV y ROI."""
+
+    night_hvac_reduction_pct: float = Field(default=75.0, ge=0.0, le=100.0)
+    peak_load_shift_pct: float = Field(default=30.0, ge=0.0, le=60.0)
+    solar_pv_capacity_kwp: float = Field(default=80.0, ge=0.0, le=1000.0)
+    target_power_factor: float = Field(default=0.96, ge=0.85, le=1.0)
+    capex_investment_usd: float = Field(default=18500.0, ge=0.0, le=1000000.0)
+
+
+class HourlySimulationPoint(BaseModel):
+    """Perfil horario promedio (24h) comparando línea base vs escenario optimizado."""
+
+    hour_label: str
+    baseline_kwh: float
+    optimized_kwh: float
+    solar_offset_kwh: float
+
+
+class SimulationLeverImpact(BaseModel):
+    """Contribución individual de cada palanca de optimización simulada."""
+
+    lever: str
+    saved_kwh_month: float
+    saved_usd_month: float
+
+
+class WhatIfSimulationResponse(BaseModel):
+    """Resultados financieros, energéticos y ambientales del escenario What-If."""
+
+    dataset_id: int
+    baseline_monthly_kwh: float
+    projected_monthly_kwh: float
+    saved_monthly_kwh: float
+    savings_pct: float
+    baseline_monthly_cost_usd: float
+    projected_monthly_cost_usd: float
+    saved_monthly_usd: float
+    reactive_penalty_avoided_usd: float
+    annual_savings_usd: float
+    co2_avoided_monthly_kg: float
+    equivalent_trees_planted: int
+    payback_months: float | None = None
+    roi_3yr_pct: float
+    hourly_profile: list[HourlySimulationPoint]
+    levers: list[SimulationLeverImpact]
+
+
+class ZoneComparisonRow(BaseModel):
+    """Comparativa de consumo por circuito entre dos datasets o sedes."""
+
+    zona_circuito: str
+    dataset_a_kwh: float
+    dataset_b_kwh: float
+    delta_pct: float
+
+
+class DatasetComparisonResponse(BaseModel):
+    """Benchmarking comparativo entre dos conjuntos de datos o plantas."""
+
+    dataset_a_id: int
+    dataset_a_name: str
+    dataset_b_id: int
+    dataset_b_name: str
+    kpis_a: EnergyKpis
+    kpis_b: EnergyKpis
+    kwh_delta_pct: float
+    cost_delta_pct: float
+    peak_kw_delta_pct: float
+    phantom_waste_delta_pct: float
+    efficiency_winner: str
+    executive_verdict: str
+    zone_comparison: list[ZoneComparisonRow]

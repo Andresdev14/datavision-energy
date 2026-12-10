@@ -31,4 +31,11 @@ export const aiService = {
       method: "GET",
     });
   },
+
+  getConversation(datasetId: number, conversationId: number): Promise<AiChatResponse> {
+    return apiRequest<AiChatResponse>(
+      `/api/v1/ai/${datasetId}/conversations/${conversationId}`,
+      { method: "GET" }
+    );
+  },
 };

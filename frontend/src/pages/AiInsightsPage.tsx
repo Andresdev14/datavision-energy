@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Bot, Leaf, MessageSquare, Send, Sparkles, TrendingDown } from "lucide-react";
+import { Bot, Leaf, MessageSquare, Plus, Send, Sparkles, TrendingDown } from "lucide-react";
 import { KpiCard } from "../components/cards/KpiCard";
 import { Badge } from "../components/common/Badge";
 import { Button } from "../components/common/Button";
@@ -90,6 +90,27 @@ export function AiInsightsPage() {
     void submitQuestion(question);
   }
 
+  async function handleSelectConversation(convId: number) {
+    if (!activeDatasetId) return;
+    setSending(true);
+    setErrorMsg(null);
+    try {
+      const conv = await aiService.getConversation(activeDatasetId, convId);
+      setConversationId(conv.conversation_id);
+      setMessages(conv.messages);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "No se pudo cargar la conversación.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  function handleNewConversation() {
+    setConversationId(undefined);
+    setMessages([]);
+    setErrorMsg(null);
+  }
+
   return (
     <DashboardLayout
       title="DataVision AI · Interpretación y Consultas"
@@ -156,7 +177,7 @@ export function AiInsightsPage() {
                     <div className="flex items-center justify-between gap-2">
                       <Badge variant="emerald">Prioridad #{rec.priority}</Badge>
                       <span className="font-mono text-emerald-300">
-                        -\${rec.estimated_savings_usd_month.toFixed(2)}/mes
+                        {`-$${rec.estimated_savings_usd_month.toFixed(2)}/mes`}
                       </span>
                     </div>
                     <h3 className="mt-2 text-sm font-semibold text-slate-100">{rec.title}</h3>
@@ -181,10 +202,40 @@ export function AiInsightsPage() {
                     Pregunta en lenguaje natural sobre anomalías, costos, zonas o pronóstico ML.
                   </p>
                 </div>
-                {conversations.length > 0 && (
-                  <Badge variant="neutral">{conversations.length} conversaciones</Badge>
-                )}
+                <div className="flex items-center gap-2">
+                  {conversations.length > 0 && (
+                    <Badge variant="neutral">{conversations.length} guardadas</Badge>
+                  )}
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Plus className="h-3.5 w-3.5" />}
+                    onClick={handleNewConversation}
+                  >
+                    Nueva conversación
+                  </Button>
+                </div>
               </div>
+
+              {conversations.length > 0 && (
+                <div className="mb-3 flex flex-wrap gap-1.5">
+                  {conversations.slice(0, 5).map((conv) => (
+                    <button
+                      key={conv.id}
+                      type="button"
+                      onClick={() => void handleSelectConversation(conv.id)}
+                      className={`rounded-lg border px-2.5 py-1 text-[11px] transition-colors ${
+                        conversationId === conv.id
+                          ? "border-violet-400 bg-violet-500/20 text-violet-100"
+                          : "border-subtle bg-surface text-slate-300 hover:border-strong"
+                      }`}
+                    >
+                      {conv.title} ({conv.message_count})
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {errorMsg && (
                 <div className="mb-3 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-red-300">

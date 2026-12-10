@@ -391,3 +391,47 @@ class AiService:
             )
             for c in convs
         ]
+
+    def get_conversation(
+        self,
+        dataset_id: int,
+        conversation_id: int,
+        user_id: int,
+    ) -> AiChatResponse:
+        """Recupera una conversación guardada completa para reanudar el hilo en el frontend."""
+        dataset, analysis = self.analytics.get_latest_or_run(dataset_id, user_id)
+        conversation = self.db.scalar(
+            select(AiConversation).where(
+                AiConversation.id == conversation_id,
+                AiConversation.dataset_id == dataset.id,
+                AiConversation.user_id == user_id,
+            )
+        )
+        if not conversation:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Conversación IA no encontrada.",
+            )
+
+        ctx = self._build_structured_context(dataset, analysis)
+        recs = self._build_deterministic_recommendations(ctx)
+        msgs = [AiChatMessage(**m) for m in (conversation.messages or [])]
+        last_answer = msgs[-1].content if msgs else (conversation.executive_summary or "")
+
+        return AiChatResponse(
+            conversation_id=conversation.id,
+            dataset_id=dataset.id,
+            provider="datavision-analytical-engine",
+            answer=last_answer,
+            impact_highlights={
+                "monthly_savings_usd": round(sum(r.estimated_savings_usd_month for r in recs), 2),
+                "monthly_savings_kwh": round(sum(r.estimated_savings_kwh_month for r in recs), 1),
+                "monthly_co2_reduction_kg": round(sum(r.estimated_co2_reduction_kg for r in recs), 1),
+            },
+            suggested_questions=[
+                "¿Dónde hay mayor desperdicio nocturno?",
+                "¿Cuándo ocurrirá el próximo pico de demanda?",
+                "¿Cómo reducir el gasto eléctrico en horas pico?",
+            ],
+            messages=msgs,
+        )

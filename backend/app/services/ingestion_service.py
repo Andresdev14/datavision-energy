@@ -29,7 +29,12 @@ from app.utils.data_helpers import (
     dataframe_to_records,
     read_tabular_file,
 )
-from app.utils.sample_dataset import SAMPLE_FILENAME, ensure_sample_energy_csv
+from app.utils.sample_dataset import (
+    BENCHMARK_FILENAME,
+    SAMPLE_FILENAME,
+    ensure_benchmark_energy_csv,
+    ensure_sample_energy_csv,
+)
 
 
 class IngestionService:
@@ -137,6 +142,34 @@ class IngestionService:
             user_id=user_id,
             name="planta_norte_2026_sample.csv",
             source_type="sample_csv",
+            raw_file_path=str(dest_path),
+            row_count=int(len(df)),
+            column_count=int(len(df.columns)),
+            completeness_pct=completeness_pct,
+            status="imported",
+            schema_summary=schema_summary,
+        )
+        self.db.add(dataset)
+        self.db.commit()
+        self.db.refresh(dataset)
+
+        preview = dataframe_to_records(df.head(10))
+        return dataset, preview
+
+    def load_benchmark_dataset(self, user_id: int) -> tuple[Dataset, list[dict[str, Any]]]:
+        """Carga una copia del dataset comparativo de Sede Logística Sur para benchmarking."""
+        bench_src = ensure_benchmark_energy_csv(self.samples_dir)
+        stored_name = f"u{user_id}_{uuid4().hex[:10]}_{BENCHMARK_FILENAME}"
+        dest_path = self.raw_dir / stored_name
+        shutil.copy2(bench_src, dest_path)
+
+        df = read_tabular_file(dest_path)
+        schema_summary, completeness_pct = build_schema_summary(df)
+
+        dataset = Dataset(
+            user_id=user_id,
+            name="sede_logistica_sur_2026_sample.csv",
+            source_type="benchmark_csv",
             raw_file_path=str(dest_path),
             row_count=int(len(df)),
             column_count=int(len(df.columns)),

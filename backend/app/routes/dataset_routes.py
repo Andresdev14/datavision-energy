@@ -61,6 +61,25 @@ def load_sample_dataset(
     )
 
 
+@router.post(
+    "/load-benchmark",
+    response_model=DatasetUploadResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Cargar segunda sede de demostración para comparativa multi-sede",
+)
+def load_benchmark_dataset(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> DatasetUploadResponse:
+    """Carga una copia del dataset de Sede Logística Sur para benchmarking comparativo."""
+    service = IngestionService(db)
+    dataset, preview = service.load_benchmark_dataset(user_id=current_user.id)
+    return DatasetUploadResponse(
+        dataset=DatasetResponse.model_validate(dataset),
+        preview=preview,
+    )
+
+
 @router.get(
     "/",
     response_model=list[DatasetResponse],
