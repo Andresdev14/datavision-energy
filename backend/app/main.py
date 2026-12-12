@@ -5,8 +5,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -49,7 +51,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title=settings.app_name,
-    version="1.1.0",
+    version="1.2.0",
     description="API RESTful inteligente para análisis, limpieza, predicción e interpretación de consumo energético.",
     lifespan=lifespan,
 )
@@ -83,7 +85,7 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     return {
         "status": "ok",
         "service": settings.app_name,
-        "version": "1.1.0",
+        "version": "1.2.0",
         "stage": "D5",
         "database": "connected",
     }
@@ -119,3 +121,32 @@ app.include_router(
     prefix=f"{settings.api_v1_prefix}/reports",
     tags=["Reports & Export"],
 )
+
+
+def _configure_frontend_static_serving() -> None:
+    """Sirve el build SPA React/Vite desde el mismo contenedor cuando SERVE_FRONTEND=true."""
+    if not settings.serve_frontend:
+        return
+    dist_dir = Path(settings.frontend_dist_dir) if settings.frontend_dist_dir else (BASE_DIR / "static")
+    index_html = dist_dir / "index.html"
+    if not index_html.is_file():
+        return
+
+    assets_dir = dist_dir / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+    dist_resolved = dist_dir.resolve()
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa_fallback(full_path: str) -> FileResponse:
+        if full_path.startswith(("api/", "docs", "redoc", "openapi.json")):
+            raise HTTPException(status_code=404, detail="Recurso no encontrado.")
+        if full_path:
+            candidate = (dist_dir / full_path).resolve()
+            if candidate.is_file() and candidate.is_relative_to(dist_resolved):
+                return FileResponse(candidate)
+        return FileResponse(index_html)
+
+
+_configure_frontend_static_serving()

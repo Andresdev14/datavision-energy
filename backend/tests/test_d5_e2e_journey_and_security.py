@@ -111,7 +111,7 @@ def test_security_headers_cors_and_production_jwt_guard(d5_client: TestClient) -
     body = health.json()
     assert body["status"] == "ok"
     assert body["stage"] == "D5"
-    assert body["version"] == "1.1.0"
+    assert body["version"] == "1.2.0"
     assert body["database"] == "connected"
 
     assert health.headers.get("x-content-type-options") == "nosniff"

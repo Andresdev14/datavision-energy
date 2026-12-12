@@ -1,6 +1,16 @@
-# DataVision Energy
+# DataVision Energy (`v1.2.0`)
 
-Plataforma inteligente de análisis, detección de desperdicios y predicción de consumo eléctrico construida con **React + TypeScript**, **Python + FastAPI**, **Pandas / NumPy / Scikit-learn**, **PostgreSQL** e **IA**.
+Plataforma inteligente de análisis, detección de desperdicios, simulación What-If/ROI Solar y predicción de consumo eléctrico construida con **React + TypeScript**, **Python + FastAPI**, **Pandas / NumPy / Scikit-learn**, **PostgreSQL** y **OpenRouter AI**.
+
+---
+
+## Despliegue en 1 Clic (Enlace Directo para Compartir / Evaluar)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Andresdev14/datavision-energy)
+
+- **Enlace desplegable (Render Blueprint 1-Click):** `https://render.com/deploy?repo=https://github.com/Andresdev14/datavision-energy`
+- Empaqueta **Frontend React + Backend FastAPI + Scikit-learn + Usuario Demo (`andres.montero@datavision.energy` / `DataVision2026!`)** en un solo servicio Docker gratuito mediante [`Dockerfile`](./Dockerfile) y [`render.yaml`](./render.yaml) (también compatible con Railway vía [`railway.json`](./railway.json)).
+- **Inteligencia Artificial con OpenRouter:** puedes definir `OPENROUTER_API_KEY` en las variables del despliegue (modelo gratuito por defecto `openrouter/free`), o pegar tu clave directamente en la pantalla **DataVision AI (`/ai`)** y probar la conexión en vivo.
 
 ---
 

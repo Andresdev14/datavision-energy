@@ -264,7 +264,18 @@ describe("Flujo E2E Frontend DataVision Energy", () => {
         };
         return jsonResponse(simResp);
       }
-      if (url.endsWith("/api/v1/ai/10/insights")) {
+      if (url.endsWith("/api/v1/ai/status")) {
+        return jsonResponse({
+          active_provider: "datavision-analytical-engine",
+          openrouter_configured: false,
+          gemini_configured: false,
+          default_model: "openrouter/free",
+          recommended_models: [
+            { id: "openrouter/free", label: "OpenRouter Free Router (Automático)", tier: "free" },
+          ],
+        });
+      }
+      if (url.includes("/api/v1/ai/10/insights")) {
         return jsonResponse(MOCK_INSIGHTS);
       }
       if (url.endsWith("/api/v1/ai/10/conversations")) {
@@ -354,6 +365,8 @@ describe("Flujo E2E Frontend DataVision Energy", () => {
     const chatInput = await screen.findByPlaceholderText(
       /¿Cuánto ahorro si apago el circuito HVAC fuera de horario\?/i
     );
+    expect(screen.getByText(/Motor LLM · OpenRouter AI/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Auditoría" })).toBeInTheDocument();
     fireEvent.change(chatInput, {
       target: { value: "¿Qué circuito desperdicia energía de noche?" },
     });
