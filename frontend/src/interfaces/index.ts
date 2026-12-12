@@ -291,6 +291,35 @@ export interface AnalyticsFilterParams {
   franja_tarifaria?: string;
 }
 
+export type AiAnalysisMode = "general" | "audit" | "savings" | "forecast" | "executive";
+
+export interface AiModelOption {
+  id: string;
+  label: string;
+  tier: "free" | "pro";
+}
+
+export interface AiStatusResponse {
+  active_provider: string;
+  openrouter_configured: boolean;
+  gemini_configured: boolean;
+  default_model: string;
+  recommended_models: AiModelOption[];
+}
+
+export interface AiConnectionTestResponse {
+  connected: boolean;
+  provider: string;
+  model_used: string;
+  latency_ms: number;
+  message: string;
+}
+
+export interface AiRuntimeConfig {
+  openRouterKey?: string;
+  model?: string;
+}
+
 export interface AiRecommendationItem {
   priority: number;
   title: string;

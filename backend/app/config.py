@@ -32,8 +32,16 @@ class Settings(BaseSettings):
     seed_demo_user: bool = True
 
     open_meteo_base_url: str = "https://api.open-meteo.com/v1"
+    llm_provider: str = "auto"
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_site_url: str = "https://github.com/Andresdev14/datavision-energy"
+    openrouter_app_name: str = "DataVision Energy"
     llm_api_key: str = ""
     llm_model: str = "gemini-2.5-flash"
+    serve_frontend: bool = False
+    frontend_dist_dir: str = ""
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),
